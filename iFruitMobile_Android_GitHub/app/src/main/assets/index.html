@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>iFruit Mobile</title>
+<style>
+:root{--accent:#65d83d;--bg:#080b0e;--blue:#05b8db}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050607;color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{touch-action:manipulation;display:flex;align-items:center;justify-content:center;padding:10px;background:radial-gradient(ellipse at center,#26313a 0,#080a0d 65%)}
+#stage{width:min(100vw - 20px,430px);height:min(100dvh - 20px,850px);display:flex;align-items:center;justify-content:center}
+.phone{height:min(94dvh,820px);width:min( min(94dvh,820px)*.49,390px);aspect-ratio: .49/1;background:linear-gradient(115deg,#080a0b,#22282c 18%,#050607 30%,#151a1d 70%,#050607);border:5px solid #30383a;border-radius:42px;padding:9px;box-shadow:0 20px 55px #000c,inset 0 0 0 2px #050505;position:relative}
+.phone:before{content:"";position:absolute;right:-9px;top:26%;height:65px;width:4px;background:#596165;border-radius:0 4px 4px 0}
+.phone:after{content:"";position:absolute;left:-9px;top:20%;height:45px;width:4px;background:#596165;border-radius:4px 0 0 4px}
+.bezel{height:100%;width:100%;border-radius:31px;background:#030607;padding:7px;position:relative;overflow:hidden}
+.screen{height:100%;width:100%;border-radius:25px;overflow:hidden;position:relative;background:linear-gradient(145deg,#087dbe,#12d2dc 52%,#063d85);display:flex;flex-direction:column}
+.brand{height:27px;flex:none;text-align:center;font-size:12px;letter-spacing:.5px;padding-top:5px;background:#050708;color:#e8f3f4;font-weight:bold}
+.status{height:24px;flex:none;background:#080c10;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:11px}
+.status .right{letter-spacing:2px}
+.topbar{height:31px;flex:none;background:#168b21;text-align:center;padding:6px;font-size:14px;font-weight:bold;text-shadow:0 1px 2px #0008}
+.content{flex:1;position:relative;overflow:hidden;background:radial-gradient(circle at 55% 42%,#37e5ec 0,#0aa5d2 40%,#0755a4 100%)}
+.footer{height:52px;flex:none;background:#080b0d;display:flex;justify-content:space-around;align-items:center;border-top:3px solid #252d30}
+.navbtn{border:0;color:#d9e0e2;background:none;font-size:23px;width:30%;height:100%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:17px 16px}
+.app{border:0;background:transparent;color:white;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:10px;text-shadow:0 1px 2px #000}
+.ico{width:48px;height:48px;border-radius:9px;background:linear-gradient(145deg,#f4df47,#d79b08);box-shadow:0 2px 5px #0018,inset 0 1px 2px #fff8;display:grid;place-items:center;font-size:25px;color:#fff}
+.app:nth-child(2) .ico{background:linear-gradient(145deg,#b5f4ff,#178aa6)}.app:nth-child(3) .ico{background:linear-gradient(145deg,#fff,#9daab0);color:#333}.app:nth-child(4) .ico{background:linear-gradient(145deg,#c75dff,#5d16a6)}.app:nth-child(5) .ico{background:linear-gradient(145deg,#e7bd75,#75401d)}.app:nth-child(6) .ico{background:linear-gradient(145deg,#777,#222)}.app:nth-child(7) .ico{background:linear-gradient(145deg,#ddd,#555);color:#111}.app:nth-child(8) .ico{background:linear-gradient(145deg,#d2fff8,#087eae)}
+#off{position:absolute;inset:0;background:linear-gradient(145deg,#101619,#020303 60%);z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px}
+#off .power{width:70px;height:70px;border:2px solid #687276;border-radius:50%;display:grid;place-items:center;font-size:34px;color:#9da7aa}
+#off p{font-size:12px;color:#9aa5a8;letter-spacing:2px}
+#powerHit{position:absolute;right:-11px;top:33%;width:22px;height:90px;z-index:12;opacity:0}
+.lock{position:absolute;inset:0;background:linear-gradient(150deg,#0b3c5d,#0aa5bd 55%,#092c59);display:none;z-index:5;flex-direction:column;align-items:center;justify-content:center;text-shadow:0 2px 5px #0008}
+.lock .time{font-size:58px;font-weight:200}.lock .date{font-size:14px;margin-top:5px}.unlock{margin-top:65px;border:1px solid #ffffff80;border-radius:22px;padding:10px 20px;background:#ffffff18;color:white}
+.selector{position:absolute;inset:0;background:linear-gradient(145deg,#11191e,#030506);z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:22px;gap:15px}
+.selector h1{font-size:21px;letter-spacing:2px;margin:0 0 8px}.selector p{font-size:11px;color:#9ca9ad;margin:0 0 12px}
+.person{width:100%;padding:16px;border:1px solid #5b686d;border-radius:12px;background:linear-gradient(100deg,#182328,#090d10);color:white;text-align:left;font-size:17px;font-weight:bold;display:flex;justify-content:space-between;align-items:center}
+.person small{display:block;font-size:10px;color:#aab4b7;font-weight:normal;margin-top:4px}
+.person span{font-size:23px;color:var(--accent)}
+#appsView{display:none;position:absolute;inset:0;background:#071014;z-index:8;flex-direction:column}
+#appTitle{background:#168b21;padding:9px;text-align:center;font-weight:bold}
+#appBody{flex:1;padding:15px;overflow:auto;background:linear-gradient(145deg,#0a6c9b,#13bdce)}
+#appBody h2{font-size:19px}#appBody p{font-size:13px;line-height:1.5}
+.action{padding:10px 14px;border:1px solid #ffffff80;border-radius:7px;background:#06151bcc;color:white;margin:5px}
+.cracks{display:none;position:absolute;inset:0;z-index:9;pointer-events:none;opacity:.78}
+.cracks svg{width:100%;height:100%}
+#hint{position:absolute;bottom:5px;left:0;right:0;text-align:center;color:#c7d5d8;font-size:9px;opacity:.8;z-index:11}
+@media(max-height:600px){.phone{height:96dvh}.grid{gap:6px;padding:10px}.ico{width:39px;height:39px}}
+</style>
+</head>
+<body><div id="stage">
+<div class="phone" id="phone"><div class="bezel"><div class="screen" id="screen">
+<div class="brand">◉ iFruit</div><div class="status"><span>▮▮ ◉ 4G</span><span id="clock">15:32</span><span class="right">▰ ▣</span></div>
+<div class="topbar" id="bar">Kişiler</div>
+<div class="content" id="home">
+<div class="grid">
+<button class="app" data-app="E-posta"><span class="ico">＠</span>E-posta</button>
+<button class="app" data-app="Mesajlar"><span class="ico">✉</span>Mesajlar</button>
+<button class="app" data-app="Notlar"><span class="ico">▤</span>Notlar</button>
+<button class="app" data-app="Bulut"><span class="ico">☁</span>Bulut</button>
+<button class="app" data-app="Kişiler"><span class="ico">♟</span>Kişiler</button>
+<button class="app" data-app="Ayarlar"><span class="ico">⚙</span>Ayarlar</button>
+<button class="app" data-app="Kamera"><span class="ico">▣</span>Kamera</button>
+<button class="app" data-app="İnternet"><span class="ico">◎</span>İnternet</button>
+</div></div>
+<div id="appsView"><div id="appTitle">Uygulama</div><div id="appBody"></div><div style="text-align:center;background:#080b0d;padding:8px"><button class="action" id="appBack">← Ana ekrana dön</button></div></div>
+<div class="footer"><button class="navbtn" id="searchBtn">⌕</button><button class="navbtn" id="menuBtn">●</button><button class="navbtn" id="backBtn">↶</button></div>
+<div class="lock" id="lock"><div class="time" id="lockTime">15:32</div><div class="date">Pazartesi · iFruit</div><button class="unlock" id="unlock">Kilidi aç ↑</button></div>
+<div class="cracks" id="cracks"><svg viewBox="0 0 300 600" preserveAspectRatio="none"><g stroke="#e9f7ff" stroke-width="1.25" fill="none" opacity=".85"><path d="M210 0 L190 65 220 100 180 145 205 180 160 220 175 260 130 300 155 345 110 390 125 430 80 475"/><path d="M190 65 L145 50 120 15 M220 100 L260 80 290 95 M180 145 L140 125 105 145 M205 180 L250 205 285 190 M160 220 L120 205 85 225 M175 260 L220 280 250 315 M130 300 L90 280 55 295 M155 345 L205 365 235 400 M110 390 L70 370 35 390 M125 430 L170 455 195 490"/><path d="M210 0 L245 35 270 25 M80 475 L55 520 20 535 M250 315 L280 350"/></g><g fill="#fff" opacity=".45"><circle cx="190" cy="65" r="2"/><circle cx="180" cy="145" r="2"/><circle cx="160" cy="220" r="2"/></g></svg></div>
+<div id="off"><div class="power">⏻</div><b>iFruit</b><p>GÜÇ DÜĞMESİNE DOKUN</p><button class="action" id="turnOn">Telefonu aç</button></div>
+</div></div><button id="powerHit" aria-label="Güç"></button></div></div>
+<script>
+const $=id=>document.getElementById(id);
+let character='Michael',isOn=false,locked=false;
+const themes={Michael:{accent:'#69d83d',case:'#253b24',title:'MICHAEL'},Trevor:{accent:'#e1c34a',case:'#665323',title:'TREVOR'},Franklin:{accent:'#35c9a0',case:'#124b3d',title:'FRANKLIN'}};
+function choose(name){character=name;const t=themes[name];document.documentElement.style.setProperty('--accent',t.accent);$('phone').style.borderColor=t.accent;$('selector').style.display='none';$('off').style.display='flex';$('cracks').style.display=name==='Trevor'?'block':'none';isOn=false;locked=false}
+function power(){if(!isOn){isOn=true;$('off').style.display='none';$('lock').style.display='flex';locked=true;updateTime()}else if(locked){unlock()}else{$('off').style.display='flex';$('lock').style.display='none';isOn=false}}
+function unlock(){locked=false;$('lock').style.display='none';$('bar').textContent=themes[character].title;$('home').style.display='block';$('appsView').style.display='none'}
+function updateTime(){let d=new Date();let s=d.toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'2-digit'});$('clock').textContent=s;$('lockTime').textContent=s}
+function openApp(name){$('home').style.display='none';$('appsView').style.display='flex';$('appTitle').textContent=name;$('appBody').innerHTML=`<h2>${name}</h2><p>${character} telefonundaki ${name.toLowerCase()} uygulaması.</p><p>Bu bölüm ilk prototipte örnek içerik gösterir. Sonraki sürümlerde işlevleri geliştireceğiz.</p>`}
+$('turnOn').onclick=power;$('powerHit').onclick=power;$('unlock').onclick=unlock;$('appBack').onclick=()=>{$('appsView').style.display='none';$('home').style.display='block'};$('backBtn').onclick=()=>{if($('appsView').style.display==='flex')$('appBack').click();else if(locked)unlock();else{$('selector').style.display='flex';$('off').style.display='none';isOn=false}};$('menuBtn').onclick=()=>{if(!locked)openApp('Menü')};$('searchBtn').onclick=()=>{if(!locked)openApp('Arama')};
+document.querySelectorAll('.app').forEach(b=>b.onclick=()=>openApp(b.dataset.app));
+$('selector').innerHTML='<h1>iFRUIT MOBILE</h1><p>KARAKTERİNİ SEÇ</p><button class="person" data-person="Michael">MICHAEL <span>›</span><small>Los Santos · Temiz ekran</small></button><button class="person" data-person="Trevor">TREVOR <span>›</span><small Sandy Shores · Çatlak ekran</small></button><button class="person" data-person="Franklin">FRANKLIN <span>›</span><small Los Santos · Özel kasa</small></button><p>Karakter seçimi · Prototip 0.1</p>';
+document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>choose(b.dataset.person));
+const sel=document.createElement('div');sel.id='selector';sel.className='selector';$('screen').appendChild(sel);
+$('selector').innerHTML='<h1>iFRUIT MOBILE</h1><p>KARAKTERİNİ SEÇ</p><button class="person" data-person="Michael">MICHAEL <span>›</span><small>Temiz ekran · Yeşil kasa</small></button><button class="person" data-person="Trevor">TREVOR <span>›</span><small>Çatlak ekran · Sarı kasa</small></button><button class="person" data-person="Franklin">FRANKLIN <span>›</span><small>Temiz ekran · Turkuaz kasa</small></button><p>Karakter seçimi · Prototip 0.1</p>';
+document.querySelectorAll('[data-person]').forEach(b=>b.onclick=()=>choose(b.dataset.person));
+setInterval(updateTime,15000);updateTime();
+</script></body></html>
